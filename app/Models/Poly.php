@@ -9,4 +9,9 @@ class Poly extends Model
     protected $fillable = [
         'poli',
     ];
+
+    public function suratSakits() {
+        return $this->hasMany(SuratSakit::class);
+    }
+
 }
