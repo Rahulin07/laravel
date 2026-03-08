@@ -37,10 +37,8 @@ class Doctor extends Model
                     return null;
                 }
 
-                // supaya tidak double encrypt
                 try {
                     Crypt::decryptString($value);
-
                     return $value;
                 } catch (\Throwable $e) {
                     return Crypt::encryptString($value);
@@ -51,14 +49,16 @@ class Doctor extends Model
 
     public static function exportPdf($query = null)
     {
-        $doctors = $query ? $query->get() :
-            self::orderBy('name')->get();
+        $doctors = $query ? $query->get() : self::orderBy('name')->get();
+
         $pdf = Pdf::loadView('pdf.doctors', ['doctors' => $doctors])
             ->setPaper('a4', 'landscape');
+
         return $pdf;
     }
 
-    public function suratSakits() {
+    public function suratSakits()
+    {
         return $this->hasMany(SuratSakit::class);
     }
 }
